@@ -24,16 +24,13 @@ Google Gemini 2.5 Flash handles the intelligence. Your code handles the executio
 
 ---
 
-## Core Features
+### Terminal in Action
 
-| Feature                  | What You Get                                                                  |
-| ------------------------ | ----------------------------------------------------------------------------- |
-| **AI-Driven Automation** | Google Gemini 2.5 Flash understands your intent and decides the best action   |
-| **File Mastery**         | Read, write, create, delete, and organize files at scale                      |
-| **Total Shell Control**  | Execute any terminal command. Manage your entire system from natural language |
-| **Long-Term Memory**     | Conversation context persists. monoClaw remembers everything                  |
-| **Fully Customizable**   | Change personalities by editing markdown. No code rewrites needed             |
-| **Production-Ready**     | Lean codebase. Zero fluff. Lightning fast execution                           |
+![UI Screenshot](assets/ui.png)
+
+### Discord Integration
+
+![Discord Bot](assets/discord.png)
 
 ---
 
@@ -51,34 +48,43 @@ Add your Gemini API key to `.env`:
 
 ```
 GEMINI_API_KEY=your_api_key_here
+DISCORD_TOKEN=your_discord_bot_token_here
 NODE_ENV=development
 ```
 
-### 3. Run monoClaw
+### 3. Run monoClaw (Terminal)
 
 ```bash
 node src/index.js
 ```
 
+### 4. Run Discord Bot (Optional)
+
+```bash
+node integrations/discord-bot.js
+```
+
+**To get Discord token:**
+
+1. Go to [Discord Developer Portal](https://discord.com/developers/applications)
+2. Create new app → Go to Bot tab → Copy token
+3. Enable "Message Content Intent"
+4. Get invite URL from OAuth2 → Add bot to your server
+5. Paste token in `.env` as `DISCORD_TOKEN`
+
 ---
 
-### Terminal in Action
+## Core Features
 
-![UI Screenshot](assets/ui.png)
-
-</div>
-│   ├── index.js      # Terminal interface
-│   └── agent.js      # AI loop orchestrator
-├── config/
-│   └── config.js     # Settings & API config
-├── tools/
-│   ├── files.js      # File operations
-│   └── shell.js      # Shell execution
-├── skills/
-│   └── default.md    # Agent personality
-└── memory/
-    └── history.json  # Conversation history
-```
+| Feature                  | What You Get                                                                  |
+| ------------------------ | ----------------------------------------------------------------------------- |
+| **AI-Driven Automation** | Google Gemini 2.5 Flash understands your intent and decides the best action   |
+| **File Mastery**         | Read, write, create, delete, and organize files at scale                      |
+| **Total Shell Control**  | Execute any terminal command. Manage your entire system from natural language |
+| **Long-Term Memory**     | Conversation context persists. monoClaw remembers everything                  |
+| **Fully Customizable**   | Change personalities by editing markdown. No code rewrites needed             |
+| **Production-Ready**     | Lean codebase. Zero fluff. Lightning fast execution                           |
+| **Multi-Platform**       | Run in terminal or connect via Discord, Telegram, etc.                        |
 
 ---
 
@@ -95,9 +101,9 @@ node src/index.js
 
 ## Safety Features
 
-**Command Blocking** → Prevents dangerous commands (`rm -rf /`, `dd if=`, etc.)  
-**Timeout Protection** → 30-second execution limit  
-**Error Handling** → Graceful failure with clear messages  
+**Command Blocking** → Prevents dangerous commands (`rm -rf /`, `dd if=`, etc.)
+**Timeout Protection** → 30-second execution limit
+**Error Handling** → Graceful failure with clear messages
 **No Secrets** → Sensitive data never stored in memory
 
 ---
